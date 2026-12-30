@@ -15,6 +15,7 @@ class ExampleTest extends TestCase
     {
         $this->get('/')->assertRedirect('/inchecken');
         $this->get('/calendar')->assertRedirect('/inchecken');
+        $this->get('/account')->assertRedirect('/inchecken');
         $this->getJson('/api/exercises')->assertUnauthorized();
     }
 
@@ -33,6 +34,7 @@ class ExampleTest extends TestCase
 
         $this->actingAs($user)->get('/')->assertOk()->assertSee('data-page="GymLog"', false);
         $this->actingAs($user)->get('/calendar')->assertOk();
+        $this->actingAs($user)->get('/account')->assertOk();
         $this->actingAs($user)->get('/scheme/1')->assertOk();
         $this->actingAs($user)->getJson('/api/exercises')->assertOk();
     }

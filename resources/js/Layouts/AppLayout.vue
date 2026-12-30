@@ -1,61 +1,40 @@
 <script setup>
-    import { inject } from "vue";
-    import axios from "axios";
-    import LanguageSwitcher from "../Components/Common/LanguageSwitcher.vue";
+import Icon from "../Components/Common/Icon.vue";
 
-    const isAuthenticated = inject("auth", false);
+// `tabs` is empty on the login, reset and error pages: they show no navigation.
+defineProps({
+    tabs: { type: Array, default: () => [] },
+    active: { type: String, default: "" },
+});
 
-    const logout = async () => {
-        try {
-            await axios.post("/logout");
-        } finally {
-            window.location.href = "/inchecken";
-        }
-    };
+const emit = defineEmits(["navigate"]);
 </script>
 
 <template>
-    <div class="min-h-screen bg-black text-white flex flex-col">
-        <header class="sticky top-0 z-50 px-4 sm:px-6 py-4 border-b border-white/10 bg-black/80 backdrop-blur-md">
-            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 page-header">
-                <div class="flex items-center gap-4 flex-1 min-w-0">
-                    <div class="w-1 h-8 bg-white/80 shadow-[0_0_15px_rgba(255,255,255,0.5)] shrink-0"></div>
-                    <div class="min-w-0 w-full truncate">
-                        <slot name="header" />
-                    </div>
-                </div>
-                <div class="flex items-center gap-3 shrink-0">
-                    <LanguageSwitcher />
-                    <button
-                        v-if="isAuthenticated"
-                        @click="logout"
-                        class="px-3 py-1.5 border border-red-500/30 hover:border-red-500/60 bg-red-500/5 hover:bg-red-500/10 text-[10px] font-mono uppercase tracking-[0.2em] text-red-400/80 hover:text-red-300 transition-colors cursor-pointer"
-                    >
-                        {{ $t("menu.logout") }}
-                    </button>
-                </div>
-            </div>
-        </header>
-
-        <main class="grow relative">
-            <slot name="body" />
+    <div class="flex min-h-dvh flex-col md:flex-col-reverse md:justify-end">
+        <main class="mx-auto flex w-full max-w-6xl grow flex-col pt-[env(safe-area-inset-top)]">
+            <slot />
         </main>
+
+        <nav
+            v-if="tabs.length"
+            :aria-label="$t('nav.label')"
+            class="sticky bottom-0 z-20 bg-pit pb-[env(safe-area-inset-bottom)] md:top-0 md:bottom-auto"
+        >
+            <div class="mx-auto flex max-w-6xl px-3 py-1.5 md:justify-end md:gap-2 md:px-8">
+                <a
+                    v-for="tab in tabs"
+                    :key="tab.id"
+                    :href="tab.href"
+                    class="flex h-15 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[15px] font-semibold md:h-12 md:flex-none md:flex-row md:gap-2 md:px-5 md:text-[19px]"
+                    :class="tab.id === active ? 'text-white' : 'text-dim'"
+                    :aria-current="tab.id === active ? 'page' : undefined"
+                    @click.exact.prevent="emit('navigate', tab.href)"
+                >
+                    <Icon :name="tab.icon" />
+                    <span>{{ $t(tab.label) }}</span>
+                </a>
+            </div>
+        </nav>
     </div>
 </template>
-
-<style scoped>
-:deep(.page-header h2) {
-    font-size: 1rem !important;
-    line-height: 1.1 !important;
-}
-@media (min-width: 640px) {
-    :deep(.page-header h2) {
-        font-size: 1.25rem !important;
-    }
-}
-@media (min-width: 1024px) {
-    :deep(.page-header h2) {
-        font-size: 1.5rem !important;
-    }
-}
-</style>
