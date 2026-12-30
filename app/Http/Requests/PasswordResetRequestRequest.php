@@ -13,6 +13,6 @@ class PasswordResetRequestRequest extends FormRequest
 
     public function rules(): array
     {
-        return [];
+        return ['email' => 'required|string|email|max:255'];
     }
 }

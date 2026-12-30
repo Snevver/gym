@@ -59,23 +59,32 @@
         "language": "Language",
         "logout": "Log out"
     },
+    "invite": {
+        "title": "Add someone",
+        "explain": "They get an email to choose a password. After that they have their own calendar and training days.",
+        "send": "Send invite",
+        "sent": "Invite sent to {email}.",
+        "exists": "That didn't work. Check the address, or this person may already have an account.",
+        "failed": "The invite wasn't sent and no account was made. Try again later."
+    },
     "auth": {
         "login_title": "Log in",
         "password": "Password",
         "login": "Log in",
         "forgot": "Email me a reset link",
-        "reset_sent": "Reset link sent. Check your email.",
-        "wrong_password": "That password is wrong.",
+        "reset_sent": "If this address has an account, a reset link is on its way.",
         "too_many": "Too many tries. Wait a while and try again.",
         "failed": "That didn't work. Try again.",
-        "new_password_title": "New password",
-        "new_password": "New password",
+        "new_password_title": "Choose a password",
+        "new_password": "Password",
         "repeat_password": "Repeat password",
         "password_rules": "Use at least 8 characters, the same in both fields.",
         "link_expired": "This link has expired. Request a new one on the login page.",
         "updated": "Password saved.",
         "save_password": "Save password",
-        "back_to_login": "Back to login"
+        "back_to_login": "Back to login",
+        "email": "Email address",
+        "wrong_login": "That email address or password is wrong."
     },
     "errors": {
         "load": "Couldn't load your data. Check your connection.",

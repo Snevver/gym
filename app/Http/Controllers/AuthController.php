@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,17 +20,16 @@ class AuthController
 
     public function login(LoginRequest $request)
     {
-        $credentials = $request->validated();
-        $credentials['email'] = config('services.admin.email', 'admin@snev.dev');
+        User::syncOwnerEmail($request->validated('email'));
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($request->validated())) {
             $request->session()->regenerate();
 
             return response()->json(['success' => true, 'redirect' => '/']);
         }
 
         return response()->json([
-            'errors' => ['password' => 'The provided access key is invalid.'],
+            'errors' => ['password' => 'The email address or password is wrong.'],
         ], 422);
     }
 

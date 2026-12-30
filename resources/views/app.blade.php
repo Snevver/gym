@@ -21,7 +21,7 @@
 </head>
 
 <body>
-	<div id="app" data-page="{{ $page }}" data-auth="{{ Auth::check() ? 'true' : 'false' }}" data-props="{{ json_encode($props ?? []) }}"></div>
+	<div id="app" data-page="{{ $page }}" data-auth="{{ Auth::check() ? 'true' : 'false' }}" data-user="{{ json_encode(Auth::check() ? ['email' => Auth::user()->email, 'canInvite' => Auth::user()->can('invite')] : null) }}" data-props="{{ json_encode($props ?? []) }}"></div>
 </body>
 
 </html>

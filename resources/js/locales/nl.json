@@ -59,23 +59,32 @@
         "language": "Taal",
         "logout": "Uitloggen"
     },
+    "invite": {
+        "title": "Iemand toevoegen",
+        "explain": "Diegene krijgt een mail om een wachtwoord te kiezen. Daarna heeft diegene een eigen kalender en eigen trainingsdagen.",
+        "send": "Uitnodiging sturen",
+        "sent": "Uitnodiging verstuurd naar {email}.",
+        "exists": "Dat lukte niet. Check het adres, of diegene heeft misschien al een account.",
+        "failed": "De uitnodiging is niet verstuurd en er is geen account gemaakt. Probeer het later opnieuw."
+    },
     "auth": {
         "login_title": "Inloggen",
         "password": "Wachtwoord",
         "login": "Inloggen",
         "forgot": "Mail me een resetlink",
-        "reset_sent": "Resetlink verstuurd. Check je mail.",
-        "wrong_password": "Dat wachtwoord klopt niet.",
+        "reset_sent": "Als dit adres een account heeft, is er een resetlink onderweg.",
         "too_many": "Te veel pogingen. Wacht even en probeer het opnieuw.",
         "failed": "Dat lukte niet. Probeer het opnieuw.",
-        "new_password_title": "Nieuw wachtwoord",
-        "new_password": "Nieuw wachtwoord",
+        "new_password_title": "Kies een wachtwoord",
+        "new_password": "Wachtwoord",
         "repeat_password": "Herhaal wachtwoord",
         "password_rules": "Gebruik minstens 8 tekens, in beide velden hetzelfde.",
         "link_expired": "Deze link is verlopen. Vraag een nieuwe aan op de inlogpagina.",
         "updated": "Wachtwoord opgeslagen.",
         "save_password": "Wachtwoord opslaan",
-        "back_to_login": "Terug naar inloggen"
+        "back_to_login": "Terug naar inloggen",
+        "email": "E-mailadres",
+        "wrong_login": "Dat e-mailadres of wachtwoord klopt niet."
     },
     "errors": {
         "load": "Je gegevens laden lukte niet. Check je verbinding.",
