@@ -19,6 +19,8 @@ class PasswordResetController
     {
         $email = $request->validated()['email'];
 
+        User::syncOwnerEmail($email);
+
         Password::broker($this->brokerFor($email))->sendResetLink(
             ['email' => $email],
             function (User $user, string $token) {

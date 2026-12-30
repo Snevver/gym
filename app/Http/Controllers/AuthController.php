@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,6 +20,8 @@ class AuthController
 
     public function login(LoginRequest $request)
     {
+        User::syncOwnerEmail($request->validated('email'));
+
         if (Auth::attempt($request->validated())) {
             $request->session()->regenerate();
 

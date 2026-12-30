@@ -68,6 +68,44 @@ class AccountsTest extends TestCase
         $this->assertSame($before, array_map(fn ($table) => DB::table($table)->get()->toJson(), $tables));
     }
 
+    public function test_owner_moves_to_a_new_admin_email_with_the_same_password_and_data(): void
+    {
+        GymLog::create(['user_id' => $this->owner->id, 'date' => '2026-12-28']);
+        $password = $this->owner->password;
+        config(['services.admin.email' => 'New@example.com']);
+
+        $this->postJson('/login', ['email' => 'other@example.com', 'password' => 'password'])->assertUnprocessable();
+        $this->assertSame('owner@example.com', $this->owner->fresh()->email);
+
+        $this->postJson('/login', ['email' => 'new@example.com', 'password' => 'wrong'])->assertUnprocessable();
+        $this->postJson('/login', ['email' => 'new@example.com', 'password' => 'password'])->assertOk();
+
+        $this->assertAuthenticatedAs($this->owner);
+        $this->assertSame([1, 'new@example.com', $password], [User::count(), $this->owner->fresh()->email, $this->owner->fresh()->password]);
+        $this->getJson('/api/gym-logs?year=2026&month=12')->assertExactJson(['2026-12-28']);
+        $this->get('/account')->assertSee('canInvite&quot;:true', false);
+    }
+
+    public function test_a_new_admin_email_can_ask_for_a_reset_link(): void
+    {
+        Mail::fake();
+        config(['services.admin.email' => 'new@example.com']);
+
+        $this->postJson('/inchecken/reset-password/request', ['email' => 'new@example.com'])->assertOk();
+
+        Mail::assertSent(PasswordResetMail::class, fn ($mail) => $mail->hasTo('new@example.com'));
+        $this->assertSame('new@example.com', $this->owner->fresh()->email);
+    }
+
+    public function test_a_new_admin_email_never_takes_over_when_there_are_several_accounts(): void
+    {
+        User::factory()->create(['email' => 'friend@example.com']);
+        config(['services.admin.email' => 'new@example.com']);
+
+        $this->postJson('/login', ['email' => 'new@example.com', 'password' => 'password'])->assertUnprocessable();
+        $this->assertSame(['friend@example.com', 'owner@example.com'], User::orderBy('email')->pluck('email')->all());
+    }
+
     public function test_invited_person_chooses_a_password_once_and_can_log_in(): void
     {
         $token = $this->invite('Friend@Example.com');
