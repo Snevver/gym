@@ -46,4 +46,27 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /** The owner (ADMIN_EMAIL) is the only one who can create accounts. */
+    public function isOwner(): bool
+    {
+        return strcasecmp($this->email, (string) config('services.admin.email')) === 0;
+    }
+
+    /** Invited, but no password chosen yet. Choosing one verifies the email address. */
+    public function isPending(): bool
+    {
+        return $this->email_verified_at === null && ! $this->isOwner();
+    }
+
+    /** Password broker for this account's links: invites stay valid longer than resets. */
+    public function passwordBroker(): string
+    {
+        return $this->isPending() ? 'invites' : 'users';
+    }
+
+    public function passwordUrl(#[\SensitiveParameter] string $token): string
+    {
+        return route('password.reset.form', ['token' => $token, 'email' => $this->email]);
+    }
 }

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\GymLogController;
+use App\Http\Controllers\InviteController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\TrainingSchemeController;
 use Illuminate\Support\Facades\Route;
@@ -12,11 +13,11 @@ use Illuminate\Support\Facades\Route;
 | Authentication
 |--------------------------------------------------------------------------
 */
-Route::get('/inchecken', [AuthController::class, 'showLogin'])->middleware('throttle:10,60')->name('login');
-Route::post('/inchecken/reset-password/request', [PasswordResetController::class, 'request'])->middleware('throttle:3,60')->name('password.reset.request');
+Route::get('/inchecken', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/inchecken/reset-password/request', [PasswordResetController::class, 'request'])->middleware('throttle:password-request')->name('password.reset.request');
 Route::get('/inchecken/reset-password/{token}', [PasswordResetController::class, 'show'])->name('password.reset.form');
-Route::post('/inchecken/reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:5,60')->name('password.reset.update');
-Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+Route::post('/inchecken/reset-password', [PasswordResetController::class, 'update'])->middleware('throttle:password-update')->name('password.reset.update');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 /*
@@ -31,6 +32,9 @@ Route::middleware('auth')->group(function () {
     Route::view('/scheme/{id}', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Scheme'])->name('gym.log.scheme');
 
     Route::prefix('api')->group(function () {
+        // Accounts (owner only)
+        Route::post('/invites', [InviteController::class, 'store'])->middleware(['can:invite', 'throttle:invite'])->name('api.invites.store');
+
         // Gym log
         Route::get('/gym-logs', [GymLogController::class, 'index'])->name('api.gym-logs.index');
         Route::get('/gym-logs/stats', [GymLogController::class, 'stats'])->name('api.gym-logs.stats');

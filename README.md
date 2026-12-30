@@ -14,7 +14,10 @@ composer test
 
 ## Login
 
-`/inchecken` (password-only, admin email from `ADMIN_EMAIL`). Guests are redirected there.
+`/inchecken`, with email and password. Guests are redirected there. There is no public sign-up.
+The user whose email is `ADMIN_EMAIL` is the owner and can create accounts with "Add someone" on the Account page.
+The new person gets an email to choose a password, so sending mail has to work (`MAIL_*` in `.env`).
+On a fresh install, create the owner with `php artisan db:seed --class=AdminUserSeeder`, then choose a password with the reset link on the login page.
 The session cookie is `gym_session` and host-only, so logging in here does not log you into the other snev.dev apps.
 
 ## One-time data import from the original snev.dev database

@@ -11,6 +11,10 @@
             type: String,
             required: true,
         },
+        email: {
+            type: String,
+            required: true,
+        },
     });
 
     const password = ref("");
@@ -27,6 +31,7 @@
         try {
             const response = await axios.post("/inchecken/reset-password", {
                 token: props.token,
+                email: props.email,
                 password: password.value,
                 password_confirmation: passwordConfirmation.value,
             });
@@ -34,12 +39,12 @@
             success.value = t("auth.updated");
 
             setTimeout(() => {
-                window.location.href = response.data.redirect || "/inchecken";
+                window.location.href = response.data.redirect || "/";
             }, 900);
         } catch (err) {
             const errors = err.response?.data?.errors ?? {};
             error.value = t(
-                errors.token ? "auth.link_expired" : errors.password ? "auth.password_rules" : "auth.failed",
+                errors.token ? "auth.link_expired" : errors.password ? "auth.password_rules" : err.response?.status === 429 ? "auth.too_many" : "auth.failed",
             );
         } finally {
             isLoading.value = false;
@@ -50,7 +55,9 @@
 <template>
     <AuthShell :title="$t('auth.new_password_title')">
         <form class="flex flex-col gap-2.5" @submit.prevent="handleReset">
-            <label class="label mb-0" for="password">{{ $t("auth.new_password") }}</label>
+            <label class="label mb-0" for="email">{{ $t("auth.email") }}</label>
+            <input id="email" :value="email" class="field text-dim" type="email" autocomplete="username" readonly />
+            <label class="label mt-2 mb-0" for="password">{{ $t("auth.new_password") }}</label>
             <input id="password" v-model="password" class="field" type="password" autocomplete="new-password" minlength="8" required />
             <label class="label mt-2 mb-0" for="password-confirm">{{ $t("auth.repeat_password") }}</label>
             <input id="password-confirm" v-model="passwordConfirmation" class="field" type="password" autocomplete="new-password" minlength="8" required />

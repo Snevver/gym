@@ -1,6 +1,12 @@
 <script setup>
+import { inject, ref } from "vue";
 import axios from "axios";
+import Icon from "../Common/Icon.vue";
 import LanguageSwitcher from "../Common/LanguageSwitcher.vue";
+import InviteSheet from "./InviteSheet.vue";
+
+const user = inject("user");
+const inviting = ref(false);
 
 const logout = async () => {
     try {
@@ -13,9 +19,15 @@ const logout = async () => {
 
 <template>
     <div class="mx-auto w-full max-w-xl px-5 pt-6 pb-5">
-        <h1 class="mb-7 text-[46px] leading-[0.95] font-extrabold">{{ $t("nav.account") }}</h1>
+        <h1 class="text-[46px] leading-[0.95] font-extrabold">{{ $t("nav.account") }}</h1>
+        <p class="mt-1.5 mb-7 wrap-anywhere text-dim">{{ user.email }}</p>
         <h2 class="label">{{ $t("account.language") }}</h2>
         <LanguageSwitcher />
-        <button type="button" class="btn btn-line mt-8" @click="logout">{{ $t("account.logout") }}</button>
+        <button v-if="user.canInvite" type="button" class="btn btn-red mt-8" @click="inviting = true">
+            <Icon name="plus" />
+            {{ $t("invite.title") }}
+        </button>
+        <button type="button" class="btn btn-line" :class="user.canInvite ? 'mt-2.5' : 'mt-8'" @click="logout">{{ $t("account.logout") }}</button>
+        <InviteSheet v-if="inviting" @close="inviting = false" />
     </div>
 </template>

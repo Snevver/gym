@@ -42,6 +42,7 @@ if (pages[pagePath]) {
             ...pageProps,
         });
         app.provide("auth", isAuthenticated);
+        app.provide("user", JSON.parse(appElement.dataset.user || "null"));
         app.use(i18n);
         app.mount("#app");
     });

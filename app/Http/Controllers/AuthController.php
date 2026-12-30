@@ -19,17 +19,14 @@ class AuthController
 
     public function login(LoginRequest $request)
     {
-        $credentials = $request->validated();
-        $credentials['email'] = config('services.admin.email', 'admin@snev.dev');
-
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($request->validated())) {
             $request->session()->regenerate();
 
             return response()->json(['success' => true, 'redirect' => '/']);
         }
 
         return response()->json([
-            'errors' => ['password' => 'The provided access key is invalid.'],
+            'errors' => ['password' => 'The email address or password is wrong.'],
         ], 422);
     }
 
