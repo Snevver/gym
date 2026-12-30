@@ -1,51 +1,21 @@
 <script setup>
-import Modal from './Modal.vue';
+import Sheet from "./Sheet.vue";
 
-const props = defineProps({
-    show: Boolean,
-    title: String,
-    message: String,
-    confirmLabel: { type: String, default: 'CONFIRM' },
-    cancelLabel: { type: String, default: 'CANCEL' },
+defineProps({
+    title: { type: String, required: true },
+    message: { type: String, required: true },
+    confirmLabel: { type: String, required: true },
 });
 
-const emit = defineEmits(['close', 'confirm']);
-
-const close = () => {
-    emit('close');
-};
-
-const confirm = () => {
-    emit('confirm');
-    close();
-};
+const emit = defineEmits(["close", "confirm"]);
 </script>
 
 <template>
-    <Modal :show="show" maxWidth="md" @close="close">
-        <div class="text-center space-y-4">
-            <h3 class="text-xl font-bold font-mono tracking-widest uppercase text-white">
-                {{ title }}
-            </h3>
-            
-            <p class="text-white/70 font-mono text-sm whitespace-pre-line">
-                {{ message }}
-            </p>
-
-            <div class="flex justify-center gap-4 pt-4">
-                <button 
-                    @click="close"
-                    class="px-4 py-2 text-white/50 hover:text-white font-mono text-xs uppercase cursor-pointer transition-colors"
-                >
-                    {{ cancelLabel }}
-                </button>
-                <button
-                    @click="confirm"
-                    class="px-6 py-2 bg-red-500/80 text-white font-mono text-xs font-bold uppercase hover:bg-red-500 transition-colors border border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.3)] hover:cursor-pointer"
-                >
-                    {{ confirmLabel }}
-                </button>
-            </div>
+    <Sheet :title="title" @close="emit('close')">
+        <p class="mb-6 text-[19px] text-steel">{{ message }}</p>
+        <div class="flex flex-col gap-2.5">
+            <button type="button" class="btn btn-red" @click="emit('confirm')">{{ confirmLabel }}</button>
+            <button type="button" class="btn btn-line" @click="emit('close')">{{ $t("common.cancel") }}</button>
         </div>
-    </Modal>
+    </Sheet>
 </template>

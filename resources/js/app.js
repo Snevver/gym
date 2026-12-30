@@ -1,5 +1,5 @@
 import "./bootstrap";
-import { createApp } from "vue";
+import { createApp, watchEffect } from "vue";
 import { createI18n } from "vue-i18n";
 
 // Basic i18n setup with default locale
@@ -12,9 +12,14 @@ const messages = {
 };
 
 const i18n = createI18n({
+    legacy: false,
     locale: localStorage.getItem("locale") || "en",
     fallbackLocale: "en",
     messages,
+});
+
+watchEffect(() => {
+    document.documentElement.lang = i18n.global.locale.value;
 });
 
 const appElement = document.getElementById("app");

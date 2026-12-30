@@ -27,6 +27,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware('auth')->group(function () {
     Route::view('/', 'app', ['page' => 'GymLog', 'title' => 'Gym log'])->name('gym.log');
     Route::view('/calendar', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Calendar'])->name('gym.log.calendar');
+    Route::view('/account', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Account'])->name('gym.log.account');
     Route::view('/scheme/{id}', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Scheme'])->name('gym.log.scheme');
 
     Route::prefix('api')->group(function () {

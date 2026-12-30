@@ -1,89 +1,112 @@
 {
-    "menu": {
-        "logout": "[LOG_UIT]"
-    },
     "common": {
-        "close": "sluiten"
+        "close": "Sluiten",
+        "cancel": "Annuleren",
+        "save": "Opslaan",
+        "back": "Terug",
+        "home": "Naar home",
+        "loading": "Laden…"
     },
-    "pages": {
-        "not_found": {
-            "title": "[FOUT.404]",
-            "error_label": "FOUT:",
-            "status_messages": [
-                "RESOURCE_NIET_GEVONDEN",
-                "PAD_ONGELDIG",
-                "TOEGANG_GEWEIGERD",
-                "LOCATIE_ONBEKEND"
-            ],
-            "description": "De opgevraagde resource kon niet worden gevonden in de systeemdatabase. Dit kan komen door een ongeldig pad, beperkte toegang, of de resource kan zijn verplaatst of verwijderd.",
-            "return_home": "Terug naar home",
-            "status": "Status",
-            "code": "Code",
-            "protocol": "Protocol",
-            "timestamp": "Tijdstempel",
-            "error_status": "FOUT"
-        },
-        "gym_log": {
-            "title": "GYM.LOG",
-            "sidebar": {
-                "dashboard": "Dashboard",
-                "calendar": "Kalender"
-            },
-            "dashboard": {
-                "total_workouts": "totaal trainingen",
-                "workouts_this_month": "deze maand",
-                "your_schemes": "jouw trainingsschema's",
-                "exercises": "oefeningen",
-                "no_schemes": "Nog geen trainingsschema's. Maak er een om te beginnen!",
-                "loading": "Laden..."
-            },
-            "calendar": {
-                "previous": "Vorige",
-                "next": "Volgende",
-                "days": {
-                    "sun": "Zo",
-                    "mon": "Ma",
-                    "tue": "Di",
-                    "wed": "Wo",
-                    "thu": "Do",
-                    "fri": "Vr",
-                    "sat": "Za"
-                },
-                "months": {
-                    "0": "Januari",
-                    "1": "Februari",
-                    "2": "Maart",
-                    "3": "April",
-                    "4": "Mei",
-                    "5": "Juni",
-                    "6": "Juli",
-                    "7": "Augustus",
-                    "8": "September",
-                    "9": "Oktober",
-                    "10": "November",
-                    "11": "December"
-                }
-            },
-            "schemes": {
-                "new_scheme": "+ nieuw schema",
-                "create_scheme": "trainingsschema aanmaken",
-                "scheme_name_placeholder": "bijv., Upper A, Lower B...",
-                "create": "aanmaken",
-                "cancel": "annuleren",
-                "save": "opslaan",
-                "delete": "verwijderen",
-                "add_exercise": "+ Oefening",
-                "new_exercise": "+ Nieuwe Oefening",
-                "create_exercise": "nieuwe oefening aanmaken",
-                "exercise_name_placeholder": "bijv., bankdrukken, squats...",
-                "starting_weight": "startgewicht",
-                "kg": "kg",
-                "no_exercises": "Nog geen oefeningen in dit schema.",
-                "select_exercise": "oefening selecteren",
-                "remove_exercise": "verwijderen",
-                "confirm_delete_title": "Trainingsschema Verwijderen?",
-                "confirm_delete_scheme": "Weet je zeker dat je dit trainingsschema wilt verwijderen?"
-            }
-        }
+    "nav": {
+        "label": "Hoofdmenu",
+        "train": "Trainen",
+        "calendar": "Kalender",
+        "account": "Account"
+    },
+    "log": {
+        "today": "Log vandaag",
+        "done": "Vandaag is gelogd"
+    },
+    "home": {
+        "sessions_in": "Trainingen in {month}",
+        "in_total": "trainingen in totaal",
+        "exercises": "geen oefeningen | {n} oefening | {n} oefeningen",
+        "empty": "Nog geen trainingsdagen. Voeg je eerste toe."
+    },
+    "calendar": {
+        "previous": "Vorige maand",
+        "next": "Volgende maand",
+        "sessions": "trainingen in {month}",
+        "hint": "Tik op een dag om hem toe te voegen of te verwijderen"
+    },
+    "scheme": {
+        "new": "Nieuwe trainingsdag",
+        "create": "Aanmaken",
+        "name": "Naam",
+        "name_example": "Bijvoorbeeld Push",
+        "empty": "Nog geen oefeningen.",
+        "missing": "Deze trainingsdag bestaat niet.",
+        "manage": "Trainingsdag bewerken",
+        "rename": "Naam wijzigen",
+        "earlier": "Eerder",
+        "later": "Later",
+        "position": "Dag {position} van {count}",
+        "delete": "Trainingsdag verwijderen",
+        "delete_title": "{name} verwijderen?",
+        "delete_message": "Je oefeningen en gewichten blijven bewaard. Alleen deze trainingsdag verdwijnt."
+    },
+    "exercise": {
+        "add": "Oefening toevoegen",
+        "create": "Nieuwe oefening",
+        "name": "Naam",
+        "name_example": "Bijvoorbeeld Pec deck",
+        "weight": "Gewicht in kg",
+        "edit": "{name} bewerken",
+        "type_weight": "{weight} kg, typ een gewicht",
+        "remove": "Uit deze dag halen"
+    },
+    "account": {
+        "language": "Taal",
+        "logout": "Uitloggen"
+    },
+    "auth": {
+        "login_title": "Inloggen",
+        "password": "Wachtwoord",
+        "login": "Inloggen",
+        "forgot": "Mail me een resetlink",
+        "reset_sent": "Resetlink verstuurd. Check je mail.",
+        "wrong_password": "Dat wachtwoord klopt niet.",
+        "too_many": "Te veel pogingen. Wacht even en probeer het opnieuw.",
+        "failed": "Dat lukte niet. Probeer het opnieuw.",
+        "new_password_title": "Nieuw wachtwoord",
+        "new_password": "Nieuw wachtwoord",
+        "repeat_password": "Herhaal wachtwoord",
+        "password_rules": "Gebruik minstens 8 tekens, in beide velden hetzelfde.",
+        "link_expired": "Deze link is verlopen. Vraag een nieuwe aan op de inlogpagina.",
+        "updated": "Wachtwoord opgeslagen.",
+        "save_password": "Wachtwoord opslaan",
+        "back_to_login": "Terug naar inloggen"
+    },
+    "errors": {
+        "load": "Je gegevens laden lukte niet. Check je verbinding.",
+        "save": "Niet opgeslagen. Check je verbinding en probeer het opnieuw.",
+        "exercise": "Toevoegen lukte niet. Misschien heb je al een oefening met deze naam."
+    },
+    "not_found": {
+        "title": "Pagina niet gevonden",
+        "message": "Deze pagina bestaat niet of is verplaatst."
+    },
+    "days": {
+        "mon": "Ma",
+        "tue": "Di",
+        "wed": "Wo",
+        "thu": "Do",
+        "fri": "Vr",
+        "sat": "Za",
+        "sun": "Zo"
+    },
+    "months": {
+        "0": "januari",
+        "1": "februari",
+        "2": "maart",
+        "3": "april",
+        "4": "mei",
+        "5": "juni",
+        "6": "juli",
+        "7": "augustus",
+        "8": "september",
+        "9": "oktober",
+        "10": "november",
+        "11": "december"
     }
 }
