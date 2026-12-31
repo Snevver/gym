@@ -4,6 +4,7 @@ defineProps({ name: { type: String, required: true } });
 const paths = {
     train: "M3 12h2M19 12h2M5 8v8M8 6v12M16 6v12M19 8v8M8 12h8",
     calendar: "M4 10h16M8 3v4M16 3v4M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
+    list: "M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01",
     account: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6",
     back: "M15 5l-7 7 7 7",
     forward: "M9 5l7 7-7 7",

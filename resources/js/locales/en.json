@@ -10,6 +10,7 @@
     "nav": {
         "label": "Main menu",
         "train": "Train",
+        "exercises": "Exercises",
         "calendar": "Calendar",
         "account": "Account"
     },
@@ -53,7 +54,11 @@
         "weight": "Weight in kg",
         "edit": "Edit {name}",
         "type_weight": "{weight} kg, type a weight",
-        "remove": "Remove from this day"
+        "remove": "Remove from this day",
+        "delete": "Delete exercise",
+        "delete_message": "The exercise and its weight are gone for good. Your logged gym days are kept.",
+        "delete_message_days": "It also disappears from: {days}. The exercise and its weight are gone for good. Your logged gym days are kept.",
+        "no_day": "Not in a training day"
     },
     "account": {
         "language": "Language",
@@ -89,7 +94,7 @@
     "errors": {
         "load": "Couldn't load your data. Check your connection.",
         "save": "Not saved. Check your connection and try again.",
-        "exercise": "Couldn't add it. Maybe you already have an exercise with this name."
+        "exercise_name": "You already have an exercise with this name."
     },
     "not_found": {
         "title": "Page not found",

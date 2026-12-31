@@ -20,13 +20,13 @@ const fail = (key, error) => {
     errorTimer = setTimeout(() => (errorKey.value = null), 5000);
 };
 
-/** Runs a request; shows an error and returns null when it fails. */
-const attempt = async (key, request) => {
+/** Runs a request; shows an error and returns null when it fails. `invalidKey` is for input the server refuses. */
+const attempt = async (key, request, invalidKey = key) => {
     try {
         const response = await request();
         return response.data ?? true;
     } catch (error) {
-        fail(key, error);
+        fail(error.response?.status === 422 ? invalidKey : key, error);
         return null;
     }
 };
@@ -156,7 +156,24 @@ const moveScheme = async (id, step) => {
 const loadExercises = () => attempt("load", () => axios.get("/api/exercises"));
 
 const createExercise = (name, weight) =>
-    attempt("exercise", () => axios.post("/api/exercises", { name, current_weight: weight }));
+    attempt("save", () => axios.post("/api/exercises", { name, current_weight: weight }), "exercise_name");
+
+/** Sends only what changed, so a rename never puts back an older weight. */
+const updateExercise = async (exercise, name, weight) => {
+    const changes = {};
+    if (name !== exercise.name) changes.name = name;
+    if (weight !== Number(exercise.current_weight ?? 0)) changes.current_weight = weight;
+    if (!Object.keys(changes).length) return true;
+    const data = await attempt("save", () => axios.post(`/api/exercises/${exercise.id}`, changes), "exercise_name");
+    if (data) await loadSchemes();
+    return data;
+};
+
+const deleteExercise = async (id) => {
+    const data = await attempt("save", () => axios.delete(`/api/exercises/${id}`));
+    if (data) await loadSchemes();
+    return data;
+};
 
 const addExercise = async (schemeId, exerciseId) => {
     const data = await attempt("save", () =>
@@ -197,6 +214,8 @@ export const useGym = () => ({
     moveScheme,
     loadExercises,
     createExercise,
+    updateExercise,
+    deleteExercise,
     addExercise,
     removeExercise,
 });

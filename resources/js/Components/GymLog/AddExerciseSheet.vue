@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
+import ExerciseForm from "./ExerciseForm.vue";
 import Icon from "../Common/Icon.vue";
 import Sheet from "../Common/Sheet.vue";
 import { useGym } from "../../Composables/useGym";
@@ -9,13 +10,11 @@ const props = defineProps({ scheme: { type: Object, required: true } });
 const emit = defineEmits(["close"]);
 
 const { loadExercises, createExercise, addExercise } = useGym();
-const { format, parse } = useWeight();
+const { format } = useWeight();
 
 const all = ref(null);
 const creating = ref(false);
 const busy = ref(false);
-const name = ref("");
-const weight = ref("");
 
 // An exercise can be in a training day only once.
 const available = computed(() => {
@@ -30,11 +29,9 @@ const add = async (id) => {
     busy.value = false;
 };
 
-const create = async () => {
-    const kg = weight.value.trim() === "" ? 0 : parse(weight.value);
-    if (!name.value.trim() || kg === null || busy.value) return;
+const create = async ({ name, weight }) => {
     busy.value = true;
-    const exercise = await createExercise(name.value.trim(), kg);
+    const exercise = await createExercise(name, weight);
     busy.value = false;
     if (exercise) await add(exercise.id);
 };
@@ -49,17 +46,7 @@ onMounted(async () => {
     <Sheet :title="$t(creating ? 'exercise.create' : 'exercise.add')" @close="emit('close')">
         <p v-if="all === null" class="py-6 text-steel">{{ $t("common.loading") }}</p>
 
-        <form v-else-if="creating" class="flex flex-col gap-4" @submit.prevent="create">
-            <div>
-                <label class="label" for="exercise-name">{{ $t("exercise.name") }}</label>
-                <input id="exercise-name" v-model="name" class="field" maxlength="255" autocomplete="off" :placeholder="$t('exercise.name_example')" />
-            </div>
-            <div>
-                <label class="label" for="exercise-weight">{{ $t("exercise.weight") }}</label>
-                <input id="exercise-weight" v-model="weight" class="field" inputmode="decimal" autocomplete="off" placeholder="0" />
-            </div>
-            <button type="submit" class="btn btn-white" :disabled="busy || !name.trim()">{{ $t("exercise.create") }}</button>
-        </form>
+        <ExerciseForm v-else-if="creating" :submit-label="$t('exercise.create')" :busy="busy" @submit="create" />
 
         <template v-else>
             <ul class="mb-4 divide-y divide-raised">
