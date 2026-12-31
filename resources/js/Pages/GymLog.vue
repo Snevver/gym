@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import AppLayout from "../Layouts/AppLayout.vue";
 import AccountPanel from "../Components/GymLog/AccountPanel.vue";
+import ExerciseList from "../Components/GymLog/ExerciseList.vue";
 import GymCalendar from "../Components/GymLog/GymCalendar.vue";
 import GymHome from "../Components/GymLog/GymHome.vue";
 import NameSheet from "../Components/GymLog/NameSheet.vue";
@@ -12,6 +13,7 @@ const { errorKey, loadSchemes, createScheme, refreshToday } = useGym();
 
 const TABS = [
     { id: "home", href: "/", icon: "train", label: "nav.train" },
+    { id: "exercises", href: "/exercises", icon: "list", label: "nav.exercises" },
     { id: "calendar", href: "/calendar", icon: "calendar", label: "nav.calendar" },
     { id: "account", href: "/account", icon: "account", label: "nav.account" },
 ];
@@ -21,7 +23,7 @@ const path = ref(window.location.pathname);
 const schemeId = computed(() => Number(path.value.match(/^\/scheme\/(\d+)/)?.[1] ?? 0) || null);
 const section = computed(() => {
     if (schemeId.value) return "scheme";
-    return { "/calendar": "calendar", "/account": "account" }[path.value] ?? "home";
+    return { "/exercises": "exercises", "/calendar": "calendar", "/account": "account" }[path.value] ?? "home";
 });
 
 const navigate = (href) => {
@@ -60,6 +62,7 @@ onBeforeUnmount(() => {
 <template>
     <AppLayout :tabs="section === 'scheme' ? [] : TABS" :active="section" @navigate="navigate">
         <TrainingDay v-if="schemeId" :key="schemeId" :scheme-id="schemeId" @navigate="navigate" />
+        <ExerciseList v-else-if="section === 'exercises'" />
         <GymCalendar v-else-if="section === 'calendar'" />
         <AccountPanel v-else-if="section === 'account'" />
         <GymHome v-else @navigate="navigate" @add-scheme="addingScheme = true" />

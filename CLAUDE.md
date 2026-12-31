@@ -15,7 +15,7 @@ composer test       # in-memory SQLite
 
 - Auth: `/inchecken` (login page, email + password, no notification mail), `/inchecken/reset-password/*`, `POST /login`, `POST /logout`
 - Everything else requires login; guests are redirected to `/inchecken`.
-- `/`, `/calendar`, `/account`, `/scheme/{id}`: the GymLog page (Vue decides the section from the path)
+- `/`, `/exercises`, `/calendar`, `/account`, `/scheme/{id}`: the GymLog page (Vue decides the section from the path)
 - `POST /api/invites`: owner only (`can:invite`), creates an account and mails a link to choose a password
 - `/api/gym-logs`, `/api/training-schemes`, `/api/exercises`: JSON API for the page
 

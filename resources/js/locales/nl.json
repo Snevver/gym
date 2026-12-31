@@ -10,6 +10,7 @@
     "nav": {
         "label": "Hoofdmenu",
         "train": "Trainen",
+        "exercises": "Oefeningen",
         "calendar": "Kalender",
         "account": "Account"
     },
@@ -53,7 +54,11 @@
         "weight": "Gewicht in kg",
         "edit": "{name} bewerken",
         "type_weight": "{weight} kg, typ een gewicht",
-        "remove": "Uit deze dag halen"
+        "remove": "Uit deze dag halen",
+        "delete": "Oefening verwijderen",
+        "delete_message": "De oefening en het gewicht zijn dan definitief weg. Je gelogde trainingen blijven bewaard.",
+        "delete_message_days": "Hij verdwijnt ook uit: {days}. De oefening en het gewicht zijn dan definitief weg. Je gelogde trainingen blijven bewaard.",
+        "no_day": "Niet in een trainingsdag"
     },
     "account": {
         "language": "Taal",
@@ -89,7 +94,7 @@
     "errors": {
         "load": "Je gegevens laden lukte niet. Check je verbinding.",
         "save": "Niet opgeslagen. Check je verbinding en probeer het opnieuw.",
-        "exercise": "Toevoegen lukte niet. Misschien heb je al een oefening met deze naam."
+        "exercise_name": "Je hebt al een oefening met deze naam."
     },
     "not_found": {
         "title": "Pagina niet gevonden",
