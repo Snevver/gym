@@ -8,7 +8,7 @@ const isInstalled = navigator.standalone === true || window.matchMedia("(display
 
 <template>
     <section v-if="isApple && !isInstalled" class="mt-8 flex gap-4 rounded-[14px] bg-panel p-4">
-        <img :src="'/images/app-icon-180.png'" alt="" class="size-15 shrink-0 rounded-[14px]" />
+        <img :src="'/images/plate-icon-180.png'" alt="" class="size-15 shrink-0 rounded-[14px]" />
         <div>
             <h2 class="text-[22px] leading-none font-extrabold">{{ $t("install.title") }}</h2>
             <ol class="mt-2.5 list-decimal space-y-1 pl-5 text-steel">

@@ -15,12 +15,12 @@ class InstallableTest extends TestCase
     {
         $this->get('/inchecken')
             ->assertSee('rel="manifest" href="/manifest.json"', false)
-            ->assertSee('rel="apple-touch-icon" href="/images/app-icon-180.png"', false);
+            ->assertSee('rel="apple-touch-icon" href="/images/plate-icon-180.png"', false);
 
         $manifest = json_decode(file_get_contents(public_path('manifest.json')), true, flags: JSON_THROW_ON_ERROR);
         $this->assertSame('standalone', $manifest['display']);
 
-        foreach ([['src' => '/images/app-icon-180.png', 'sizes' => '180x180'], ...$manifest['icons']] as $icon) {
+        foreach ([['src' => '/images/plate-icon-180.png', 'sizes' => '180x180'], ...$manifest['icons']] as $icon) {
             [$width, $height] = getimagesize(public_path($icon['src']));
             $this->assertSame($icon['sizes'], "{$width}x{$height}");
         }
