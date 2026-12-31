@@ -155,14 +155,23 @@ const moveScheme = async (id, step) => {
 
 const loadExercises = () => attempt("load", () => axios.get("/api/exercises"));
 
-const createExercise = (name, weight) =>
-    attempt("save", () => axios.post("/api/exercises", { name, current_weight: weight }), "exercise_name");
+const loadExercise = (id) => attempt("load", () => axios.get(`/api/exercises/${id}`));
+
+/** Names of the training days an exercise is in. */
+const daysOf = (id) =>
+    schemes.value
+        .filter((scheme) => scheme.exercises.some((exercise) => exercise.id === id))
+        .map((scheme) => scheme.name)
+        .join(", ");
+
+const createExercise = (values) => attempt("save", () => axios.post("/api/exercises", values), "exercise_name");
 
 /** Sends only what changed, so a rename never puts back an older weight. */
-const updateExercise = async (exercise, name, weight) => {
+const updateExercise = async (exercise, { name, current_weight, per_hand }) => {
     const changes = {};
     if (name !== exercise.name) changes.name = name;
-    if (weight !== Number(exercise.current_weight ?? 0)) changes.current_weight = weight;
+    if (current_weight !== Number(exercise.current_weight ?? 0)) changes.current_weight = current_weight;
+    if (per_hand !== exercise.per_hand) changes.per_hand = per_hand;
     if (!Object.keys(changes).length) return true;
     const data = await attempt("save", () => axios.post(`/api/exercises/${exercise.id}`, changes), "exercise_name");
     if (data) await loadSchemes();
@@ -213,6 +222,8 @@ export const useGym = () => ({
     deleteScheme,
     moveScheme,
     loadExercises,
+    loadExercise,
+    daysOf,
     createExercise,
     updateExercise,
     deleteExercise,

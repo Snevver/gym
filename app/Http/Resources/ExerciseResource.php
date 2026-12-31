@@ -13,6 +13,7 @@ class ExerciseResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'current_weight' => $this->current_weight,
+            'per_hand' => (bool) $this->per_hand,
             'order' => $this->whenPivotLoaded('exercise_training_scheme', fn () => $this->pivot->order),
         ];
     }

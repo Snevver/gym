@@ -56,9 +56,17 @@
         "type_weight": "{weight} kg, type a weight",
         "remove": "Remove from this day",
         "delete": "Delete exercise",
-        "delete_message": "The exercise and its weight are gone for good. Your logged gym days are kept.",
-        "delete_message_days": "It also disappears from: {days}. The exercise and its weight are gone for good. Your logged gym days are kept.",
-        "no_day": "Not in a training day"
+        "delete_message": "The exercise, its weight and its graph are gone for good. Your logged gym days are kept.",
+        "delete_message_days": "It also disappears from: {days}. The exercise, its weight and its graph are gone for good. Your logged gym days are kept.",
+        "no_day": "Not in a training day",
+        "missing": "This exercise couldn't be loaded. It may have been deleted.",
+        "counts_as": "How the weight counts",
+        "total": "Total weight",
+        "per_hand": "Per hand",
+        "per_hand_short": "per hand",
+        "progress": "Weight per month",
+        "progress_start": "From next month you'll see a line here. Every weight change is saved from now on.",
+        "progress_empty": "Fill in a weight to start your graph."
     },
     "account": {
         "language": "Language",

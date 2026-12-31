@@ -13,6 +13,6 @@ class UpdateExerciseWeightRequest extends FormRequest
 
     public function rules(): array
     {
-        return ['current_weight' => 'required|numeric|min:0'];
+        return ['current_weight' => 'required|numeric|min:0|max:999999'];
     }
 }

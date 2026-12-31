@@ -25,6 +25,7 @@ class ExerciseRequest extends FormRequest
                 Rule::unique('exercises')->where('user_id', $this->user()->id)->ignore($exercise),
             ],
             'current_weight' => [$exercise ? 'sometimes' : 'nullable', 'numeric', 'min:0', 'max:999999'],
+            'per_hand' => ['sometimes', 'boolean'],
         ];
     }
 }

@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import AppLayout from "../Layouts/AppLayout.vue";
 import AccountPanel from "../Components/GymLog/AccountPanel.vue";
+import ExerciseDetail from "../Components/GymLog/ExerciseDetail.vue";
 import ExerciseList from "../Components/GymLog/ExerciseList.vue";
 import GymCalendar from "../Components/GymLog/GymCalendar.vue";
 import GymHome from "../Components/GymLog/GymHome.vue";
@@ -21,7 +22,9 @@ const TABS = [
 // The path decides what is shown, so deep links and the back button both work.
 const path = ref(window.location.pathname);
 const schemeId = computed(() => Number(path.value.match(/^\/scheme\/(\d+)/)?.[1] ?? 0) || null);
+const exerciseId = computed(() => Number(path.value.match(/^\/exercises\/(\d+)/)?.[1] ?? 0) || null);
 const section = computed(() => {
+    if (exerciseId.value) return "exercises";
     if (schemeId.value) return "scheme";
     return { "/exercises": "exercises", "/calendar": "calendar", "/account": "account" }[path.value] ?? "home";
 });
@@ -62,7 +65,8 @@ onBeforeUnmount(() => {
 <template>
     <AppLayout :tabs="section === 'scheme' ? [] : TABS" :active="section" @navigate="navigate">
         <TrainingDay v-if="schemeId" :key="schemeId" :scheme-id="schemeId" @navigate="navigate" />
-        <ExerciseList v-else-if="section === 'exercises'" />
+        <ExerciseDetail v-else-if="exerciseId" :key="exerciseId" :exercise-id="exerciseId" @navigate="navigate" />
+        <ExerciseList v-else-if="section === 'exercises'" @navigate="navigate" />
         <GymCalendar v-else-if="section === 'calendar'" />
         <AccountPanel v-else-if="section === 'account'" />
         <GymHome v-else @navigate="navigate" @add-scheme="addingScheme = true" />

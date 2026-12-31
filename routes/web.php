@@ -28,6 +28,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware('auth')->group(function () {
     Route::view('/', 'app', ['page' => 'GymLog', 'title' => 'Gym log'])->name('gym.log');
     Route::view('/exercises', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Exercises'])->name('gym.log.exercises');
+    Route::view('/exercises/{id}', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Exercise'])->name('gym.log.exercise');
     Route::view('/calendar', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Calendar'])->name('gym.log.calendar');
     Route::view('/account', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Account'])->name('gym.log.account');
     Route::view('/scheme/{id}', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Scheme'])->name('gym.log.scheme');
@@ -53,6 +54,7 @@ Route::middleware('auth')->group(function () {
         // Exercises
         Route::get('/exercises', [ExerciseController::class, 'index'])->name('api.exercises.index');
         Route::post('/exercises', [ExerciseController::class, 'store'])->name('api.exercises.store');
+        Route::get('/exercises/{exercise}', [ExerciseController::class, 'show'])->name('api.exercises.show');
         Route::post('/exercises/{exercise}', [ExerciseController::class, 'update'])->name('api.exercises.update');
         Route::post('/exercises/{exercise}/weight', [ExerciseController::class, 'updateWeight'])->name('api.exercises.weight.update');
         Route::delete('/exercises/{exercise}', [ExerciseController::class, 'destroy'])->name('api.exercises.destroy');

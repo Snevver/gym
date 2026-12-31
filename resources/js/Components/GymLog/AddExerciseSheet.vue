@@ -10,7 +10,7 @@ const props = defineProps({ scheme: { type: Object, required: true } });
 const emit = defineEmits(["close"]);
 
 const { loadExercises, createExercise, addExercise } = useGym();
-const { format } = useWeight();
+const { format, unit } = useWeight();
 
 const all = ref(null);
 const creating = ref(false);
@@ -29,9 +29,9 @@ const add = async (id) => {
     busy.value = false;
 };
 
-const create = async ({ name, weight }) => {
+const create = async (values) => {
     busy.value = true;
-    const exercise = await createExercise(name, weight);
+    const exercise = await createExercise(values);
     busy.value = false;
     if (exercise) await add(exercise.id);
 };
@@ -53,7 +53,7 @@ onMounted(async () => {
                 <li v-for="exercise in available" :key="exercise.id">
                     <button type="button" class="flex min-h-14 w-full items-center gap-3 py-2 text-left" :disabled="busy" @click="add(exercise.id)">
                         <span class="min-w-0 flex-1 text-xl leading-tight font-semibold wrap-anywhere">{{ exercise.name }}</span>
-                        <span class="whitespace-nowrap text-steel">{{ format(exercise.current_weight) }} kg</span>
+                        <span class="whitespace-nowrap text-steel">{{ format(exercise.current_weight) }} {{ unit(exercise) }}</span>
                     </button>
                 </li>
             </ul>

@@ -20,6 +20,17 @@ class ExerciseController
         );
     }
 
+    /** One exercise with its weight per month, for the graph. */
+    public function show(Exercise $exercise)
+    {
+        $this->authorize('view', $exercise);
+
+        return response()->json([
+            ...(new ExerciseResource($exercise))->resolve(),
+            'months' => $exercise->monthlyWeights(),
+        ]);
+    }
+
     public function store(ExerciseRequest $request)
     {
         $data = $request->validated();
