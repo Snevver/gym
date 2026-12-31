@@ -56,9 +56,17 @@
         "type_weight": "{weight} kg, typ een gewicht",
         "remove": "Uit deze dag halen",
         "delete": "Oefening verwijderen",
-        "delete_message": "De oefening en het gewicht zijn dan definitief weg. Je gelogde trainingen blijven bewaard.",
-        "delete_message_days": "Hij verdwijnt ook uit: {days}. De oefening en het gewicht zijn dan definitief weg. Je gelogde trainingen blijven bewaard.",
-        "no_day": "Niet in een trainingsdag"
+        "delete_message": "De oefening, het gewicht en de grafiek zijn dan definitief weg. Je gelogde trainingen blijven bewaard.",
+        "delete_message_days": "Hij verdwijnt ook uit: {days}. De oefening, het gewicht en de grafiek zijn dan definitief weg. Je gelogde trainingen blijven bewaard.",
+        "no_day": "Niet in een trainingsdag",
+        "missing": "Deze oefening laden lukte niet. Misschien is hij verwijderd.",
+        "counts_as": "Hoe het gewicht telt",
+        "total": "Totaal gewicht",
+        "per_hand": "Per hand",
+        "per_hand_short": "per hand",
+        "progress": "Gewicht per maand",
+        "progress_start": "Vanaf volgende maand zie je hier een lijn. Elke gewichtswijziging wordt vanaf nu bewaard.",
+        "progress_empty": "Vul een gewicht in om je grafiek te starten."
     },
     "account": {
         "language": "Taal",

@@ -50,7 +50,9 @@ const remove = () => {
                 :aria-label="$t('exercise.type_weight', { weight: format(weight) })"
                 @click="open"
             >
-                {{ format(weight) }}<span class="text-[19px] font-semibold text-dim"> kg</span>
+                {{ format(weight) }}<span class="inline-block pl-1 text-[19px] leading-none font-semibold text-dim"
+                    >kg<span v-if="exercise.per_hand" class="block text-base leading-none">{{ $t("exercise.per_hand_short") }}</span></span
+                >
             </button>
             <BarLoad :weight="weight" />
         </div>

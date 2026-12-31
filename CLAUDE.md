@@ -15,13 +15,13 @@ composer test       # in-memory SQLite
 
 - Auth: `/inchecken` (login page, email + password, no notification mail), `/inchecken/reset-password/*`, `POST /login`, `POST /logout`
 - Everything else requires login; guests are redirected to `/inchecken`.
-- `/`, `/exercises`, `/calendar`, `/account`, `/scheme/{id}`: the GymLog page (Vue decides the section from the path)
+- `/`, `/exercises`, `/exercises/{id}`, `/calendar`, `/account`, `/scheme/{id}`: the GymLog page (Vue decides the section from the path)
 - `POST /api/invites`: owner only (`can:invite`), creates an account and mails a link to choose a password
 - `/api/gym-logs`, `/api/training-schemes`, `/api/exercises`: JSON API for the page
 
 ## Data
 
-Own MySQL database. Models: `GymLog`, `Exercise` (`current_weight`), `TrainingScheme` (pivot `exercise_training_scheme` with `order`), `User`. Every training day, exercise and gym day has a `user_id`; always scope queries with `forUser(Auth::id())` or a policy.
+Own MySQL database. Models: `GymLog`, `Exercise` (`current_weight`, `per_hand`: the weight is for one hand), `ExerciseWeight` (one weight per exercise per day, written by a model event whenever `current_weight` changes; the graph shows it per month), `TrainingScheme` (pivot `exercise_training_scheme` with `order`), `User`. Every training day, exercise and gym day has a `user_id`; always scope queries with `forUser(Auth::id())` or a policy.
 The owner is the user whose email is `ADMIN_EMAIL`; while there is only one account, it follows a changed `ADMIN_EMAIL` (`User::syncOwnerEmail`). A user without `email_verified_at` is invited but has no password yet; their link works 7 days, a reset link 60 minutes (`config/auth.php` brokers).
 Mail (invites and password resets) comes from `.env`.
 `php artisan app:import-legacy` is the one-time, read-only copy from the original snev.dev database (`legacy` connection, `LEGACY_DB_*`).
