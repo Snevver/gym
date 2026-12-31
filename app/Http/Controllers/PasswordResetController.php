@@ -53,7 +53,7 @@ class PasswordResetController
             ])->save();
 
             // Also replaces whoever was logged in on this device.
-            Auth::login($user);
+            Auth::login($user, remember: true);
         });
 
         if ($status !== Password::PASSWORD_RESET) {

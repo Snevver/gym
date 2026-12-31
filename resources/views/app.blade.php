@@ -14,8 +14,8 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
 	<link rel="icon" type="image/webp" href="/images/logo.webp">
-	<link rel="apple-touch-icon" href="/images/logo.webp">
-	<meta name="csrf-token" content="{{ csrf_token() }}">
+	<link rel="apple-touch-icon" href="/images/app-icon-180.png">
+	<link rel="manifest" href="/manifest.json">
 	@vite(['resources/js/app.js', 'resources/css/app.css'])
 	<title>{{ $title ?? 'Home' }}</title>
 </head>
