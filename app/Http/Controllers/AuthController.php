@@ -22,7 +22,8 @@ class AuthController
     {
         User::syncOwnerEmail($request->validated('email'));
 
-        if (Auth::attempt($request->validated())) {
+        // Stay logged in: the installed app would otherwise ask again after every session.
+        if (Auth::attempt($request->validated(), remember: true)) {
             $request->session()->regenerate();
 
             return response()->json(['success' => true, 'redirect' => '/']);
@@ -35,7 +36,8 @@ class AuthController
 
     public function logout(Request $request)
     {
-        Auth::logout();
+        // Only this device: Safari and the installed app are logged in separately.
+        Auth::logoutCurrentDevice();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

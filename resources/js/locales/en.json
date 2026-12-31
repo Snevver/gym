@@ -72,6 +72,12 @@
         "language": "Language",
         "logout": "Log out"
     },
+    "install": {
+        "title": "Put this app on your phone",
+        "share": "In Safari, tap the button next to the address bar, then Share. If you see a Share button, tap that.",
+        "add": "Scroll down and tap Add to Home Screen.",
+        "confirm": "Keep Open as Web App on and tap Add."
+    },
     "invite": {
         "title": "Add someone",
         "explain": "They get an email to choose a password. After that they have their own calendar and training days.",

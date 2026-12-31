@@ -30,7 +30,8 @@ const pageName = appElement.dataset.page;
 const isAuthenticated = appElement.dataset.auth === "true";
 const pageProps = JSON.parse(appElement.dataset.props || "{}");
 
-// PWA support removed: no service worker registration or manifest injection
+// Installable through public/manifest.json. On purpose no service worker: the installed app
+// always loads the newest deploy and never an old cached copy.
 
 const pages = import.meta.glob("./Pages/**/*.vue");
 const pagePath = `./Pages/${pageName}.vue`;
