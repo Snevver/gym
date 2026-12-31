@@ -28,6 +28,7 @@ Mail (invites and password resets) comes from `.env`.
 
 ## Notes
 
+- Installable on phones (`public/manifest.json`, icons in `public/images/app-icon-*`). No service worker on purpose, so a deploy is never hidden behind an old cached copy. Logins are remembered; `resources/js/bootstrap.js` renews an expired CSRF token.
 - Rate limits for guests are named limiters in `AppServiceProvider`; plain `throttle:x,y` routes share one counter.
 - Session cookie `gym_session`, `SESSION_DOMAIN` must stay empty (host-only) so login is separate from the other snev.dev apps.
 - Look: "bumper plates", mobile first. Colours, font and the `.btn` / `.field` classes are in `resources/css/app.css`. Layout (`resources/js/Layouts/AppLayout.vue`) is a bottom tab bar on phones and a top bar from `md` up. No links to the portfolio.

@@ -4,6 +4,7 @@ import axios from "axios";
 import Icon from "../Common/Icon.vue";
 import LanguageSwitcher from "../Common/LanguageSwitcher.vue";
 import InviteSheet from "./InviteSheet.vue";
+import InstallHint from "./InstallHint.vue";
 
 const user = inject("user");
 const inviting = ref(false);
@@ -23,6 +24,7 @@ const logout = async () => {
         <p class="mt-1.5 mb-7 wrap-anywhere text-dim">{{ user.email }}</p>
         <h2 class="label">{{ $t("account.language") }}</h2>
         <LanguageSwitcher />
+        <InstallHint />
         <button v-if="user.canInvite" type="button" class="btn btn-red mt-8" @click="inviting = true">
             <Icon name="plus" />
             {{ $t("invite.title") }}

@@ -64,6 +64,12 @@
         "language": "Taal",
         "logout": "Uitloggen"
     },
+    "install": {
+        "title": "Zet deze app op je telefoon",
+        "share": "Tik in Safari op de knop naast de adresbalk en dan op Deel. Zie je een deelknop, tik daar dan op.",
+        "add": "Scrol omlaag en tik op Zet op beginscherm.",
+        "confirm": "Laat Open als webapp aan staan en tik op Voeg toe."
+    },
     "invite": {
         "title": "Iemand toevoegen",
         "explain": "Diegene krijgt een mail om een wachtwoord te kiezen. Daarna heeft diegene een eigen kalender en eigen trainingsdagen.",
