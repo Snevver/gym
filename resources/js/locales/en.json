@@ -72,6 +72,12 @@
         "language": "Language",
         "logout": "Log out"
     },
+    "body": {
+        "title": "Body weight",
+        "today": "Today's weight in kg",
+        "start": "Saved. Fill in your weight on another day and you'll see a line here.",
+        "empty": "Fill in your weight to start your graph."
+    },
     "install": {
         "title": "Put this app on your phone",
         "share": "In Safari, tap the button next to the address bar, then Share. If you see a Share button, tap that.",
@@ -108,7 +114,8 @@
     "errors": {
         "load": "Couldn't load your data. Check your connection.",
         "save": "Not saved. Check your connection and try again.",
-        "exercise_name": "You already have an exercise with this name."
+        "exercise_name": "You already have an exercise with this name.",
+        "body_weight": "Fill in a weight between 20 and 400 kg."
     },
     "not_found": {
         "title": "Page not found",

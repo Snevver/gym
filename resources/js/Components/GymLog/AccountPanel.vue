@@ -1,6 +1,7 @@
 <script setup>
 import { inject, ref } from "vue";
 import axios from "axios";
+import BodyWeight from "./BodyWeight.vue";
 import Icon from "../Common/Icon.vue";
 import LanguageSwitcher from "../Common/LanguageSwitcher.vue";
 import InviteSheet from "./InviteSheet.vue";
@@ -22,7 +23,8 @@ const logout = async () => {
     <div class="mx-auto w-full max-w-xl px-5 pt-6 pb-5">
         <h1 class="text-[46px] leading-[0.95] font-extrabold">{{ $t("nav.account") }}</h1>
         <p class="mt-1.5 mb-7 wrap-anywhere text-dim">{{ user.email }}</p>
-        <h2 class="label">{{ $t("account.language") }}</h2>
+        <BodyWeight />
+        <h2 class="label mt-8">{{ $t("account.language") }}</h2>
         <LanguageSwitcher />
         <InstallHint />
         <button v-if="user.canInvite" type="button" class="btn btn-red mt-8" @click="inviting = true">
