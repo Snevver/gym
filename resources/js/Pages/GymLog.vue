@@ -8,6 +8,7 @@ import GymCalendar from "../Components/GymLog/GymCalendar.vue";
 import GymHome from "../Components/GymLog/GymHome.vue";
 import NameSheet from "../Components/GymLog/NameSheet.vue";
 import TrainingDay from "../Components/GymLog/TrainingDay.vue";
+import WeightTracker from "../Components/GymLog/WeightTracker.vue";
 import { useGym } from "../Composables/useGym";
 
 const { errorKey, loadSchemes, createScheme, refreshToday } = useGym();
@@ -26,7 +27,7 @@ const exerciseId = computed(() => Number(path.value.match(/^\/exercises\/(\d+)/)
 const section = computed(() => {
     if (exerciseId.value) return "exercises";
     if (schemeId.value) return "scheme";
-    return { "/exercises": "exercises", "/calendar": "calendar", "/account": "account" }[path.value] ?? "home";
+    return { "/exercises": "exercises", "/calendar": "calendar", "/account": "account", "/account/weight": "account" }[path.value] ?? "home";
 });
 
 const navigate = (href) => {
@@ -68,7 +69,8 @@ onBeforeUnmount(() => {
         <ExerciseDetail v-else-if="exerciseId" :key="exerciseId" :exercise-id="exerciseId" @navigate="navigate" />
         <ExerciseList v-else-if="section === 'exercises'" @navigate="navigate" />
         <GymCalendar v-else-if="section === 'calendar'" />
-        <AccountPanel v-else-if="section === 'account'" />
+        <WeightTracker v-else-if="path === '/account/weight'" @navigate="navigate" />
+        <AccountPanel v-else-if="section === 'account'" @navigate="navigate" />
         <GymHome v-else @navigate="navigate" @add-scheme="addingScheme = true" />
 
         <NameSheet
