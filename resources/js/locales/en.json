@@ -85,6 +85,20 @@
         "to_go": "{kilos} kg to go",
         "reached": "Goal reached"
     },
+    "photos": {
+        "title": "Progress photos",
+        "explain": "One photo a month. Same spot, same light, same pose. Only you can see them.",
+        "add": "Add this month's photo",
+        "replace": "Replace this month's photo",
+        "saving": "Saving…",
+        "show": "Show photo | Show {n} photos",
+        "hide": "Hide photos",
+        "all": "All months",
+        "alt": "Progress photo, {month}",
+        "delete": "Delete photo",
+        "delete_title": "Delete {month}?",
+        "delete_message": "This photo is gone for good."
+    },
     "install": {
         "title": "Put this app on your phone",
         "share": "In Safari, tap the button next to the address bar, then Share. If you see a Share button, tap that.",
@@ -122,7 +136,8 @@
         "load": "Couldn't load your data. Check your connection.",
         "save": "Not saved. Check your connection and try again.",
         "exercise_name": "You already have an exercise with this name.",
-        "body_weight": "Fill in a weight between 20 and 400 kg."
+        "body_weight": "Fill in a weight between 20 and 400 kg.",
+        "photo": "That photo couldn't be used. Try a different one."
     },
     "not_found": {
         "title": "Page not found",

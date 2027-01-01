@@ -6,6 +6,7 @@ use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\GymLogController;
 use App\Http\Controllers\InviteController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\ProgressPhotoController;
 use App\Http\Controllers\TrainingSchemeController;
 use Illuminate\Support\Facades\Route;
 
@@ -47,6 +48,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/body-weights', [BodyWeightController::class, 'index'])->name('api.body-weights.index');
         Route::post('/body-weights', [BodyWeightController::class, 'store'])->name('api.body-weights.store');
         Route::post('/body-weights/goal', [BodyWeightController::class, 'updateGoal'])->name('api.body-weights.goal.update');
+
+        // Progress photos (one per month, private files)
+        Route::get('/progress-photos', [ProgressPhotoController::class, 'index'])->name('api.progress-photos.index');
+        Route::post('/progress-photos', [ProgressPhotoController::class, 'store'])->name('api.progress-photos.store');
+        Route::get('/progress-photos/{photo}', [ProgressPhotoController::class, 'show'])->whereNumber('photo')->name('api.progress-photos.show');
+        Route::delete('/progress-photos/{photo}', [ProgressPhotoController::class, 'destroy'])->whereNumber('photo')->name('api.progress-photos.destroy');
 
         // Training schemes
         Route::get('/training-schemes', [TrainingSchemeController::class, 'index'])->name('api.training-schemes.index');

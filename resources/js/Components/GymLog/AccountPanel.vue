@@ -6,6 +6,7 @@ import Icon from "../Common/Icon.vue";
 import LanguageSwitcher from "../Common/LanguageSwitcher.vue";
 import InviteSheet from "./InviteSheet.vue";
 import InstallHint from "./InstallHint.vue";
+import ProgressPhotos from "./ProgressPhotos.vue";
 
 const user = inject("user");
 const inviting = ref(false);
@@ -24,6 +25,7 @@ const logout = async () => {
         <h1 class="text-[46px] leading-[0.95] font-extrabold">{{ $t("nav.account") }}</h1>
         <p class="mt-1.5 mb-7 wrap-anywhere text-dim">{{ user.email }}</p>
         <BodyWeight />
+        <ProgressPhotos />
         <h2 class="label mt-8">{{ $t("account.language") }}</h2>
         <LanguageSwitcher />
         <InstallHint />

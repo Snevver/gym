@@ -1,6 +1,7 @@
 import { computed, reactive, ref } from "vue";
 import axios from "axios";
 import { dateKey } from "./useDates";
+import { shrinkPhoto } from "./usePhoto";
 
 // One shared store for the whole page, so home, calendar and training days always agree.
 const schemes = ref([]);
@@ -206,6 +207,23 @@ const loadBodyWeights = () => attempt("load", () => axios.get("/api/body-weights
 const saveBodyWeight = (weight) =>
     attempt("save", () => axios.post("/api/body-weights", { date: dateKey(new Date()), weight }), "body_weight");
 
+const loadProgressPhotos = () => attempt("load", () => axios.get("/api/progress-photos"));
+
+/** Saves this month's photo and returns all of them. */
+const saveProgressPhoto = async (file) => {
+    const form = new FormData();
+    try {
+        form.append("photo", await shrinkPhoto(file), "photo.jpg");
+    } catch (error) {
+        fail("photo", error);
+        return null;
+    }
+    form.append("date", dateKey(new Date()));
+    return attempt("save", () => axios.post("/api/progress-photos", form), "photo");
+};
+
+const deleteProgressPhoto = (id) => attempt("save", () => axios.delete(`/api/progress-photos/${id}`));
+
 /** Null removes the goal. Returns the same overview as loadBodyWeights. */
 const saveGoalWeight = (goal) => attempt("save", () => axios.post("/api/body-weights/goal", { goal }), "body_weight");
 
@@ -240,5 +258,8 @@ export const useGym = () => ({
     removeExercise,
     loadBodyWeights,
     saveBodyWeight,
+    loadProgressPhotos,
+    saveProgressPhoto,
+    deleteProgressPhoto,
     saveGoalWeight,
 });
