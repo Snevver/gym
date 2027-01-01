@@ -47,6 +47,7 @@ Route::middleware('auth')->group(function () {
         // Body weight
         Route::get('/body-weights', [BodyWeightController::class, 'index'])->name('api.body-weights.index');
         Route::post('/body-weights', [BodyWeightController::class, 'store'])->name('api.body-weights.store');
+        Route::post('/body-weights/goal', [BodyWeightController::class, 'updateGoal'])->name('api.body-weights.goal.update');
 
         // Progress photos (one per month, private files)
         Route::get('/progress-photos', [ProgressPhotoController::class, 'index'])->name('api.progress-photos.index');

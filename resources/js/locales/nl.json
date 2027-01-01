@@ -76,7 +76,14 @@
         "title": "Lichaamsgewicht",
         "today": "Gewicht van vandaag in kg",
         "start": "Opgeslagen. Vul op een andere dag weer je gewicht in, dan zie je hier een lijn.",
-        "empty": "Vul je gewicht in om je grafiek te starten."
+        "empty": "Vul je gewicht in om je grafiek te starten.",
+        "goal": "Doel",
+        "goal_set": "Doel instellen",
+        "goal_change": "Doel: {kilos} kg. Wijzigen",
+        "goal_weight": "Streefgewicht in kg",
+        "goal_remove": "Doel verwijderen",
+        "to_go": "Nog {kilos} kg",
+        "reached": "Doel gehaald"
     },
     "photos": {
         "title": "Voortgangsfoto's",

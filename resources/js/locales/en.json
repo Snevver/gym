@@ -76,7 +76,14 @@
         "title": "Body weight",
         "today": "Today's weight in kg",
         "start": "Saved. Fill in your weight on another day and you'll see a line here.",
-        "empty": "Fill in your weight to start your graph."
+        "empty": "Fill in your weight to start your graph.",
+        "goal": "Goal",
+        "goal_set": "Set a goal",
+        "goal_change": "Goal: {kilos} kg. Change",
+        "goal_weight": "Goal weight in kg",
+        "goal_remove": "Remove goal",
+        "to_go": "{kilos} kg to go",
+        "reached": "Goal reached"
     },
     "photos": {
         "title": "Progress photos",
