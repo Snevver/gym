@@ -72,6 +72,12 @@
         "language": "Taal",
         "logout": "Uitloggen"
     },
+    "body": {
+        "title": "Lichaamsgewicht",
+        "today": "Gewicht van vandaag in kg",
+        "start": "Opgeslagen. Vul op een andere dag weer je gewicht in, dan zie je hier een lijn.",
+        "empty": "Vul je gewicht in om je grafiek te starten."
+    },
     "install": {
         "title": "Zet deze app op je telefoon",
         "share": "Tik in Safari op de knop naast de adresbalk en dan op Deel. Zie je een deelknop, tik daar dan op.",
@@ -108,7 +114,8 @@
     "errors": {
         "load": "Je gegevens laden lukte niet. Check je verbinding.",
         "save": "Niet opgeslagen. Check je verbinding en probeer het opnieuw.",
-        "exercise_name": "Je hebt al een oefening met deze naam."
+        "exercise_name": "Je hebt al een oefening met deze naam.",
+        "body_weight": "Vul een gewicht in tussen 20 en 400 kg."
     },
     "not_found": {
         "title": "Pagina niet gevonden",

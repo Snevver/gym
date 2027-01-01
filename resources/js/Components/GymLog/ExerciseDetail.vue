@@ -20,6 +20,7 @@ const loading = ref(true);
 const busy = ref(false);
 const deleting = ref(false);
 
+const points = computed(() => exercise.value.months.map(({ month, weight }) => ({ date: `${month}-01`, weight })));
 const days = computed(() => daysOf(props.exerciseId));
 const deleteMessage = computed(() =>
     days.value ? t("exercise.delete_message_days", { days: days.value }) : t("exercise.delete_message"),
@@ -62,7 +63,7 @@ onMounted(load);
                     {{ format(exercise.current_weight) }}<span class="pl-1.5 text-[19px] font-semibold text-dim">{{ unit(exercise) }}</span>
                 </p>
                 <p class="mt-1 mb-4 text-dim wrap-anywhere">{{ days || $t("exercise.no_day") }}</p>
-                <ProgressChart v-if="exercise.months.length" :months="exercise.months" :unit="unit(exercise)" />
+                <ProgressChart v-if="exercise.months.length" :points="points" :unit="unit(exercise)" :title="$t('exercise.progress')" />
                 <p v-if="exercise.months.length < 2" class="mt-3 text-steel">
                     {{ $t(exercise.months.length ? "exercise.progress_start" : "exercise.progress_empty") }}
                 </p>

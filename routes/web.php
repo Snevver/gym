@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BodyWeightController;
 use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\GymLogController;
 use App\Http\Controllers\InviteController;
@@ -41,6 +42,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/gym-logs', [GymLogController::class, 'index'])->name('api.gym-logs.index');
         Route::get('/gym-logs/stats', [GymLogController::class, 'stats'])->name('api.gym-logs.stats');
         Route::post('/gym-logs/toggle', [GymLogController::class, 'toggle'])->name('api.gym-logs.toggle');
+
+        // Body weight
+        Route::get('/body-weights', [BodyWeightController::class, 'index'])->name('api.body-weights.index');
+        Route::post('/body-weights', [BodyWeightController::class, 'store'])->name('api.body-weights.store');
 
         // Training schemes
         Route::get('/training-schemes', [TrainingSchemeController::class, 'index'])->name('api.training-schemes.index');
