@@ -33,6 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::view('/exercises/{id}', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Exercise'])->name('gym.log.exercise');
     Route::view('/calendar', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Calendar'])->name('gym.log.calendar');
     Route::view('/account', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Account'])->name('gym.log.account');
+    Route::view('/account/weight', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Weight tracker'])->name('gym.log.weight');
     Route::view('/scheme/{id}', 'app', ['page' => 'GymLog', 'title' => 'Gym log - Scheme'])->name('gym.log.scheme');
 
     Route::prefix('api')->group(function () {

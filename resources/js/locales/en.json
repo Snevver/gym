@@ -73,6 +73,7 @@
         "logout": "Log out"
     },
     "body": {
+        "tracker": "Weight tracker",
         "title": "Body weight",
         "today": "Today's weight in kg",
         "start": "Saved. Fill in your weight on another day and you'll see a line here.",

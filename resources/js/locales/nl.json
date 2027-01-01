@@ -73,6 +73,7 @@
         "logout": "Uitloggen"
     },
     "body": {
+        "tracker": "Gewicht bijhouden",
         "title": "Lichaamsgewicht",
         "today": "Gewicht van vandaag in kg",
         "start": "Opgeslagen. Vul op een andere dag weer je gewicht in, dan zie je hier een lijn.",

@@ -35,6 +35,7 @@ class ExampleTest extends TestCase
         $this->actingAs($user)->get('/')->assertOk()->assertSee('data-page="GymLog"', false);
         $this->actingAs($user)->get('/calendar')->assertOk();
         $this->actingAs($user)->get('/account')->assertOk();
+        $this->actingAs($user)->get('/account/weight')->assertOk();
         $this->actingAs($user)->get('/scheme/1')->assertOk();
         $this->actingAs($user)->getJson('/api/exercises')->assertOk();
     }
