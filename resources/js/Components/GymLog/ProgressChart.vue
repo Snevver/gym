@@ -10,6 +10,7 @@ const props = defineProps({
     unit: { type: String, required: true },
     title: { type: String, required: true },
     daily: { type: Boolean, default: false },
+    goal: { type: Number, default: null },
 });
 
 const { t, locale } = useI18n();
@@ -34,6 +35,7 @@ const label = (date, full = false) => {
 /** Round steps around the lowest and highest weight, so small gains stay visible. */
 const ticks = computed(() => {
     const values = props.points.map(({ weight }) => weight);
+    if (props.goal !== null) values.push(props.goal);
     const low = Math.min(...values);
     const high = Math.max(...values);
     const rough = Math.max((high - low) / 3, props.daily ? 1 : 2.5);
@@ -120,6 +122,10 @@ onBeforeUnmount(() => observer?.disconnect());
                 <text v-for="point in named" :key="point.date" :x="point.x" :y="HEIGHT - 6" text-anchor="middle" font-size="15" fill="var(--color-dim)">
                     {{ label(point.date) }}
                 </text>
+                <g v-if="goal !== null">
+                    <line :x1="left" :x2="width" :y1="y(goal)" :y2="y(goal)" stroke="var(--color-plate-green)" stroke-width="2" stroke-dasharray="6 5" />
+                    <text :x="left + 2" :y="y(goal) - 7" font-size="15" font-weight="700" fill="#fff">{{ $t("body.goal") }} {{ format(goal) }}</text>
+                </g>
                 <line v-if="picked !== null" :x1="shown.x" :x2="shown.x" :y1="TOP" :y2="HEIGHT - BOTTOM" stroke="var(--color-edge)" />
                 <polyline :points="line" fill="none" stroke="var(--color-steel)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
                 <template v-for="point in spots" :key="point.date">

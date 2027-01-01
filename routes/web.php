@@ -46,6 +46,7 @@ Route::middleware('auth')->group(function () {
         // Body weight
         Route::get('/body-weights', [BodyWeightController::class, 'index'])->name('api.body-weights.index');
         Route::post('/body-weights', [BodyWeightController::class, 'store'])->name('api.body-weights.store');
+        Route::post('/body-weights/goal', [BodyWeightController::class, 'updateGoal'])->name('api.body-weights.goal.update');
 
         // Training schemes
         Route::get('/training-schemes', [TrainingSchemeController::class, 'index'])->name('api.training-schemes.index');

@@ -202,9 +202,12 @@ const removeExercise = async (schemeId, exerciseId) => {
 
 const loadBodyWeights = () => attempt("load", () => axios.get("/api/body-weights"));
 
-/** Saves today's body weight and returns all of them. */
+/** Saves today's body weight; returns the same overview as loadBodyWeights. */
 const saveBodyWeight = (weight) =>
     attempt("save", () => axios.post("/api/body-weights", { date: dateKey(new Date()), weight }), "body_weight");
+
+/** Null removes the goal. Returns the same overview as loadBodyWeights. */
+const saveGoalWeight = (goal) => attempt("save", () => axios.post("/api/body-weights/goal", { goal }), "body_weight");
 
 export const useGym = () => ({
     schemes,
@@ -237,4 +240,5 @@ export const useGym = () => ({
     removeExercise,
     loadBodyWeights,
     saveBodyWeight,
+    saveGoalWeight,
 });
